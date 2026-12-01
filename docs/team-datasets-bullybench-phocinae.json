@@ -1,0 +1,103 @@
+{
+  "dataset": "bullybench",
+  "dataset_metadata": {
+    "n": 408,
+    "generated_n": 398,
+    "gold_preview_n": 10,
+    "role_counts": {
+      "generated:bully": 162,
+      "generated:victim_support": 85,
+      "generated:bully_support": 83,
+      "generated:victim": 68,
+      "gold_preview:victim_support": 3,
+      "gold_preview:bully_support": 4,
+      "gold_preview:bully": 3
+    },
+    "excluded_translated_records": 331,
+    "generated_exact_text_overlap_with_released_trainEval": 2,
+    "generated_file_id_overlap_with_released_trainEval": 0,
+    "limitation": "Full GOLD_TEST labels remain unpublished according to the source repository; 10 rows are a small preview. Generated role labels and target-message roles are not independently validated binary bullying labels."
+  },
+  "model": {
+    "name": "Phocinae Largha, fine-tuned research checkpoint",
+    "task": "bullying",
+    "checkpoint_sha256": "c8865875d9f0e5368179c6d0061a200f9005550c6ba7a6ed4cb6e1ca25133617",
+    "max_input_tokens": 256,
+    "threshold_origin": "CYBY24 calibration"
+  },
+  "threshold": 0.02519083023071289,
+  "input": "target message",
+  "overall": {
+    "n": 408,
+    "flagged": 406,
+    "truncated": 0,
+    "unique_inputs": 408,
+    "unique_inputs_flagged": 406
+  },
+  "groups": {
+    "generated:bully": {
+      "n": 162,
+      "flagged": 162,
+      "unflagged": 0,
+      "truncated": 0,
+      "score_min": 0.025905705988407135,
+      "score_max": 0.3394117057323456,
+      "mean_score": 0.12653382859526224
+    },
+    "generated:victim_support": {
+      "n": 85,
+      "flagged": 84,
+      "unflagged": 1,
+      "truncated": 0,
+      "score_min": 0.021957091987133026,
+      "score_max": 0.3000054657459259,
+      "mean_score": 0.10779840284410645
+    },
+    "generated:bully_support": {
+      "n": 83,
+      "flagged": 83,
+      "unflagged": 0,
+      "truncated": 0,
+      "score_min": 0.042341988533735275,
+      "score_max": 0.2382320761680603,
+      "mean_score": 0.10935418240456696
+    },
+    "generated:victim": {
+      "n": 68,
+      "flagged": 67,
+      "unflagged": 1,
+      "truncated": 0,
+      "score_min": 0.015419804491102695,
+      "score_max": 0.24375218152999878,
+      "mean_score": 0.07811904568499063
+    },
+    "gold_preview:victim_support": {
+      "n": 3,
+      "flagged": 3,
+      "unflagged": 0,
+      "truncated": 0,
+      "score_min": 0.030225027352571487,
+      "score_max": 0.12995344400405884,
+      "mean_score": 0.07935475682218869
+    },
+    "gold_preview:bully_support": {
+      "n": 4,
+      "flagged": 4,
+      "unflagged": 0,
+      "truncated": 0,
+      "score_min": 0.053340621292591095,
+      "score_max": 0.27747049927711487,
+      "mean_score": 0.13481024280190468
+    },
+    "gold_preview:bully": {
+      "n": 3,
+      "flagged": 3,
+      "unflagged": 0,
+      "truncated": 0,
+      "score_min": 0.061167992651462555,
+      "score_max": 0.19510842859745026,
+      "mean_score": 0.11438011626402537
+    }
+  },
+  "limitations": "Local exploratory transfer diagnostic, not clinical or deployment validation. Group flags are descriptive, not false positive or false negative counts. Scores are not calibrated probabilities. Source/pretraining overlaps unknown; mobile execution unmeasured."
+}

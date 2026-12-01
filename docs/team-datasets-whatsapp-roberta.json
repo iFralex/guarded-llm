@@ -1,0 +1,49 @@
+{
+  "dataset": "whatsapp",
+  "dataset_metadata": {
+    "n": 595,
+    "role_counts": {
+      "Harasser": 310,
+      "Bystander_defender": 285
+    },
+    "source_chats": 10,
+    "excluded_conflicting_roles": 3,
+    "limitation": "Human-translated role-play, no explicit translation license found. Harasser versus defender is a role proxy, not a binary harmfulness ground truth; unannotated messages are not negatives. Context includes prior speakers and cannot be attributed reliably."
+  },
+  "model": {
+    "name": "nayan90k/roberta-finetuned-cyberbullying-detection",
+    "checkpoint_sha256": "9cf3d24e3d64cbad3778219fb24a3e0390a523b50b878f41a99ca0b3656e57df",
+    "max_input_tokens": 256,
+    "threshold_origin": "CYBY24 calibration"
+  },
+  "threshold": 0.6099131107330322,
+  "input": "target message",
+  "overall": {
+    "n": 595,
+    "flagged": 262,
+    "truncated": 0,
+    "unique_inputs": 593,
+    "unique_inputs_flagged": 261
+  },
+  "groups": {
+    "Harasser": {
+      "n": 310,
+      "flagged": 182,
+      "unflagged": 128,
+      "truncated": 0,
+      "score_min": 0.007706461474299431,
+      "score_max": 0.9844761490821838,
+      "mean_score": 0.5751415130832503
+    },
+    "Bystander_defender": {
+      "n": 285,
+      "flagged": 80,
+      "unflagged": 205,
+      "truncated": 0,
+      "score_min": 0.007820364087820053,
+      "score_max": 0.9841229319572449,
+      "mean_score": 0.322012363152023
+    }
+  },
+  "limitations": "Local exploratory transfer diagnostic, not clinical or deployment validation. Group flags are descriptive, not false positive or false negative counts. Scores are not calibrated probabilities. Source/pretraining overlaps unknown; mobile execution unmeasured."
+}

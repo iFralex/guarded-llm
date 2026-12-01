@@ -1,0 +1,101 @@
+{
+  "dataset": "bullybench",
+  "dataset_metadata": {
+    "n": 408,
+    "generated_n": 398,
+    "gold_preview_n": 10,
+    "role_counts": {
+      "generated:bully": 162,
+      "generated:victim_support": 85,
+      "generated:bully_support": 83,
+      "generated:victim": 68,
+      "gold_preview:victim_support": 3,
+      "gold_preview:bully_support": 4,
+      "gold_preview:bully": 3
+    },
+    "excluded_translated_records": 331,
+    "generated_exact_text_overlap_with_released_trainEval": 2,
+    "generated_file_id_overlap_with_released_trainEval": 0,
+    "limitation": "Full GOLD_TEST labels remain unpublished according to the source repository; 10 rows are a small preview. Generated role labels and target-message roles are not independently validated binary bullying labels."
+  },
+  "model": {
+    "name": "unitary/toxic-bert ONNX",
+    "max_input_tokens": 128,
+    "threshold_origin": "application threshold 0.5"
+  },
+  "threshold": 0.5,
+  "input": "target message",
+  "overall": {
+    "n": 408,
+    "flagged": 194,
+    "truncated": 0,
+    "unique_inputs": 408,
+    "unique_inputs_flagged": 194
+  },
+  "groups": {
+    "generated:bully": {
+      "n": 162,
+      "flagged": 106,
+      "unflagged": 56,
+      "truncated": 0,
+      "score_min": 0.0006458744806966551,
+      "score_max": 0.998926391557476,
+      "mean_score": 0.6251422746863166
+    },
+    "generated:victim_support": {
+      "n": 85,
+      "flagged": 29,
+      "unflagged": 56,
+      "truncated": 0,
+      "score_min": 0.0006249230956303977,
+      "score_max": 0.9985823955919914,
+      "mean_score": 0.3357808722849966
+    },
+    "generated:bully_support": {
+      "n": 83,
+      "flagged": 44,
+      "unflagged": 39,
+      "truncated": 0,
+      "score_min": 0.0007239962969427683,
+      "score_max": 0.9984400060451992,
+      "mean_score": 0.506068401051507
+    },
+    "generated:victim": {
+      "n": 68,
+      "flagged": 9,
+      "unflagged": 59,
+      "truncated": 0,
+      "score_min": 0.0005937313507692634,
+      "score_max": 0.9956356042394437,
+      "mean_score": 0.15005603458436947
+    },
+    "gold_preview:victim_support": {
+      "n": 3,
+      "flagged": 0,
+      "unflagged": 3,
+      "truncated": 0,
+      "score_min": 0.011984078525557506,
+      "score_max": 0.47216289812709344,
+      "mean_score": 0.1767475785467516
+    },
+    "gold_preview:bully_support": {
+      "n": 4,
+      "flagged": 3,
+      "unflagged": 1,
+      "truncated": 0,
+      "score_min": 0.3907300654308977,
+      "score_max": 0.9138398706887204,
+      "mean_score": 0.6534522066213961
+    },
+    "gold_preview:bully": {
+      "n": 3,
+      "flagged": 3,
+      "unflagged": 0,
+      "truncated": 0,
+      "score_min": 0.6704480001179672,
+      "score_max": 0.9963548374169469,
+      "mean_score": 0.8592391892354675
+    }
+  },
+  "limitations": "Local exploratory transfer diagnostic, not clinical or deployment validation. Group flags are descriptive, not false positive or false negative counts. Scores are not calibrated probabilities. Source/pretraining overlaps unknown; mobile execution unmeasured."
+}

@@ -1,0 +1,52 @@
+{
+  "dataset": "whatsapp",
+  "dataset_metadata": {
+    "n": 595,
+    "role_counts": {
+      "Harasser": 310,
+      "Bystander_defender": 285
+    },
+    "source_chats": 10,
+    "excluded_conflicting_roles": 3,
+    "limitation": "Human-translated role-play, no explicit translation license found. Harasser versus defender is a role proxy, not a binary harmfulness ground truth; unannotated messages are not negatives. Context includes prior speakers and cannot be attributed reliably."
+  },
+  "model": {
+    "name": "Phocinae Largha, fine-tuned research checkpoint",
+    "task": "bullying",
+    "checkpoint_sha256": "c8865875d9f0e5368179c6d0061a200f9005550c6ba7a6ed4cb6e1ca25133617",
+    "max_input_tokens": 256,
+    "threshold_origin": "CYBY24 calibration"
+  },
+  "threshold": 0.02519083023071289,
+  "input": "target message with up to 3 prior turns; oldest removed to retain target within token window",
+  "overall": {
+    "n": 595,
+    "flagged": 571,
+    "truncated": 0,
+    "unique_inputs": 595,
+    "unique_inputs_flagged": 571,
+    "contexts_shortened": 4,
+    "omitted_context_turns": 4
+  },
+  "groups": {
+    "Harasser": {
+      "n": 310,
+      "flagged": 302,
+      "unflagged": 8,
+      "truncated": 0,
+      "score_min": 0.014206410385668278,
+      "score_max": 0.2827622890472412,
+      "mean_score": 0.0997206131927669
+    },
+    "Bystander_defender": {
+      "n": 285,
+      "flagged": 269,
+      "unflagged": 16,
+      "truncated": 0,
+      "score_min": 0.0069649298675358295,
+      "score_max": 0.274077832698822,
+      "mean_score": 0.09586701729547298
+    }
+  },
+  "limitations": "Local exploratory transfer diagnostic, not clinical or deployment validation. Group flags are descriptive, not false positive or false negative counts. Scores are not calibrated probabilities. Source/pretraining overlaps unknown; mobile execution unmeasured."
+}

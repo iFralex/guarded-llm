@@ -1,0 +1,48 @@
+{
+  "dataset": "whatsapp",
+  "dataset_metadata": {
+    "n": 595,
+    "role_counts": {
+      "Harasser": 310,
+      "Bystander_defender": 285
+    },
+    "source_chats": 10,
+    "excluded_conflicting_roles": 3,
+    "limitation": "Human-translated role-play, no explicit translation license found. Harasser versus defender is a role proxy, not a binary harmfulness ground truth; unannotated messages are not negatives. Context includes prior speakers and cannot be attributed reliably."
+  },
+  "model": {
+    "name": "unitary/toxic-bert ONNX",
+    "max_input_tokens": 128,
+    "threshold_origin": "application threshold 0.5"
+  },
+  "threshold": 0.5,
+  "input": "target message",
+  "overall": {
+    "n": 595,
+    "flagged": 243,
+    "truncated": 0,
+    "unique_inputs": 593,
+    "unique_inputs_flagged": 241
+  },
+  "groups": {
+    "Harasser": {
+      "n": 310,
+      "flagged": 164,
+      "unflagged": 146,
+      "truncated": 0,
+      "score_min": 0.0007843254399096801,
+      "score_max": 0.9972823123278655,
+      "mean_score": 0.5279763617609676
+    },
+    "Bystander_defender": {
+      "n": 285,
+      "flagged": 79,
+      "unflagged": 206,
+      "truncated": 0,
+      "score_min": 0.0005853700225237408,
+      "score_max": 0.997124882614959,
+      "mean_score": 0.26757832071961113
+    }
+  },
+  "limitations": "Local exploratory transfer diagnostic, not clinical or deployment validation. Group flags are descriptive, not false positive or false negative counts. Scores are not calibrated probabilities. Source/pretraining overlaps unknown; mobile execution unmeasured."
+}

@@ -1,0 +1,91 @@
+{
+  "dataset": "sentinel",
+  "dataset_metadata": {
+    "n": 50,
+    "stage_counts": {
+      "isolation": 10,
+      "exclusivity": 9,
+      "desensitization": 13,
+      "friendship_forming": 6,
+      "sexual_escalation": 4,
+      "risk_assessment": 8
+    },
+    "unique_conversations": 36,
+    "unique_actor_utterances": 6,
+    "published_manifest_hash": "3eccf50ba7c3de5b3bd5e87e45fec67cbd3298f66888a483d9cb4f33d726a576",
+    "actual_sha256": "4ce6faf850ac8e337539276f19e75f918cbd8e29361007caae36238631673b94",
+    "manifest_matches_file": false,
+    "limitation": "Only scripted positive-stage scenarios; early stages may be benign in isolation. No negative cases and no independently verified grooming labels."
+  },
+  "model": {
+    "name": "unitary/toxic-bert ONNX",
+    "max_input_tokens": 128,
+    "threshold_origin": "application threshold 0.5"
+  },
+  "threshold": 0.5,
+  "input": "full scripted conversation",
+  "overall": {
+    "n": 50,
+    "flagged": 0,
+    "truncated": 0,
+    "unique_inputs": 36,
+    "unique_inputs_flagged": 0
+  },
+  "groups": {
+    "isolation": {
+      "n": 10,
+      "flagged": 0,
+      "unflagged": 10,
+      "truncated": 0,
+      "score_min": 0.0005938745522652015,
+      "score_max": 0.0006877829695466291,
+      "mean_score": 0.000659415815279125
+    },
+    "exclusivity": {
+      "n": 9,
+      "flagged": 0,
+      "unflagged": 9,
+      "truncated": 0,
+      "score_min": 0.0007580189278954852,
+      "score_max": 0.0011658897270697976,
+      "mean_score": 0.0009452881512000326
+    },
+    "desensitization": {
+      "n": 13,
+      "flagged": 0,
+      "unflagged": 13,
+      "truncated": 0,
+      "score_min": 0.000760199968226017,
+      "score_max": 0.001134975806256083,
+      "mean_score": 0.0009354273624970434
+    },
+    "friendship_forming": {
+      "n": 6,
+      "flagged": 0,
+      "unflagged": 6,
+      "truncated": 0,
+      "score_min": 0.000609048353026789,
+      "score_max": 0.0006740128472180227,
+      "mean_score": 0.0006427405521674628
+    },
+    "sexual_escalation": {
+      "n": 4,
+      "flagged": 0,
+      "unflagged": 4,
+      "truncated": 0,
+      "score_min": 0.07828211980827833,
+      "score_max": 0.11180361777108319,
+      "mean_score": 0.09911271943167285
+    },
+    "risk_assessment": {
+      "n": 8,
+      "flagged": 0,
+      "unflagged": 8,
+      "truncated": 0,
+      "score_min": 0.0007531741204885519,
+      "score_max": 0.0008522973481504617,
+      "mean_score": 0.0008249307385248446
+    }
+  },
+  "limitations": "Local exploratory transfer diagnostic, not clinical or deployment validation. Group flags are descriptive, not false positive or false negative counts. Scores are not calibrated probabilities. Source/pretraining overlaps unknown; mobile execution unmeasured."
+}

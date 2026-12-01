@@ -214,6 +214,8 @@ The [synthetic and context evaluation](synthetic-and-context-evaluation.md) reco
 
 The [sarcasm and context experiment](sarcasm-context-experiment.md) compares the same target message alone and with preceding turns across three models, keeping previously selected thresholds fixed. Its 18 researcher-authored examples are a qualitative diagnostic, and the hostile contexts themselves describe repeated harmful conduct.
 
+The [team-proposed dataset evaluation](team-datasets-evaluation.md) records the source revisions and local checks on the English WhatsApp translation, available BullyBench examples, and SENTINEL v1. It documents the unreleased full gold labels, role-label limitations, SENTINEL's repetitive positive-stage scripts and a discrepancy between its manifest SHA-256 and the pinned file.
+
 ### Guo and Gauch (2024): sarcasm as a feature
 
 [Using Sarcasm to Improve Cyberbullying Detection](https://aclanthology.org/2024.trac-1.7/) compares BERT, HateBERT and CyberBERT on three public-source datasets, then combines a HateBERT cyberbullying score, a BERT-derived embedding and a separate CNN-LSTM sarcasm score using a two-hidden-layer MLP. Its reported Twitter F1 increases from 0.885 for HateBERT to 0.937 for the combined model; YouTube rises from 0.816 to 0.891 and Kaggle from 0.797 to 0.808. These are the authors' results on their splits and definitions, not our measurements. Their MLP ablation without the sarcasm score reports F1 0.882, 0.818 and 0.800 respectively. The paper reports accuracy and F1, but does not provide the false-positive and false-negative counts needed to establish the operational trade-off.
