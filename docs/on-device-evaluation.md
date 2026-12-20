@@ -101,29 +101,38 @@ Two capture problems had to be fixed on the phone first:
 
 **Model check.** For all 7 captured messages, the score on the phone equals the score of the same ONNX model on the Mac to four decimals. The Kotlin tokenizer and Android runtime reproduce the reference model, and capture did not change any decision. The only harmful turn, "Nobody wants you in our group.", was captured correctly but scored **0.062 on the phone and on clean text**, so no alert was raised. A plain insult from an earlier test, "You are horrible", scored 0.957. Toxic-BERT reacts to insulting words, not to exclusion phrased politely.
 
-### Resources (FP32 Toxic-BERT, `tools/device_benchmark.py`, 3 cold starts × 50 runs per input)
+### Resources (`tools/device_benchmark.py`, 3 cold starts × 50 runs per input)
 
-| Measure | FP32 | INT8 |
+| Measure | FP32 | INT8 (dynamic, per-tensor) |
 | --- | --- | --- |
-| Model file | 438 MB | not yet run |
-| Installed APK | 522 MB | |
-| App cache (staged model copy) | 418 MB | |
-| Model load, cached copy reused | 1.47–2.04 s (median 2.01 s) | |
-| Latency, short / medium / long input (median) | 38 / 75 / 243 ms | |
-| Memory (PSS) with the model loaded | 864 MB (median) | |
+| Model file | 438 MB | 110 MB |
+| Installed APK (clean build) | 522 MB | 194 MB |
+| App cache (staged model copy) | 418 MB | 105 MB |
+| First start after install (copies the model) | 3.4 s | 1.1 s |
+| Later starts (cached copy reused) | 1.5–2.0 s | 0.8–0.9 s |
+| Latency, short / medium / long input (median) | 38 / 75 / 243–249 ms | 13 / 26 / 82 ms |
+| Memory (PSS) with the model loaded (median) | 864 MB | 345 MB |
 
-All three cold starts reused the staged model instead of copying 438 MB again; before the cache change the copy happened on every start. The first copy after installation was not captured by this run. Inputs: short = 38 characters, medium = 150, long = about 800.
+Inputs: short = 38 characters, medium = 150, long = about 800. FP32 figures come from two runs (`device-benchmark-fp32.json` and, for the first start after a fresh install, `device-benchmark-fp32-fresh-install.json`); they agree within a few milliseconds. All later starts reused the staged model; before the cache change it was copied on every start. Note that an incremental debug build kept the APK file at its old size, with the removed model left as padding inside the file; size figures therefore come from a clean build (`./gradlew clean assembleDebug`).
 
-### Accuracy cost of INT8
+### Accuracy cost of INT8 (`tools/quantize_toxic_bert.py`)
 
-Not yet run (`tools/quantize_toxic_bert.py`).
+ConvAbuse official test split, user utterances with clear consensus labels (665 messages, 83 abusive; 188 ambiguous or empty rows excluded), 128 tokens like the app, fixed threshold 0.5, ONNX Runtime on the Mac.
+
+| Variant | Size | Precision | Recall | False-alarm rate | Decisions changed vs FP32 | Mean / max score change | Mac CPU latency (1 thread) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| FP32 | 438 MB | 0.907 | 0.940 | 1.4% | – | – | 23 ms |
+| INT8 | 110 MB | 0.907 | 0.940 | 1.4% | 0 of 665 | 0.003 / 0.144 | 10 ms |
+| INT8 per-channel | 111 MB | 1.000 | 0.048 | 0.0% | 82 of 665 | 0.148 / 0.974 | 10 ms |
+
+Per-tensor INT8 kept every decision. The per-channel variant is broken: it missed 79 of 83 abusive messages, and "I hate you!" dropped from 0.96 to 0.08. Quantization therefore has to be checked against the original model, not assumed safe. CYBY24 was not available locally and was skipped.
 
 ### Findings
 
 - Targeted extraction captured the conversation with almost no leakage; the full-screen method captured everything, including about 30 times more unrelated text and other people's private messages.
 - ID-based capture is fragile: Instagram changed its chat structure within three weeks, and Android withheld the screen root until an extra flag was set.
 - The weak point is now the model, not the capture: social exclusion without insulting words was not detected.
-- FP32 Toxic-BERT is fast enough for single messages (well under 0.1 s for typical chat lengths) but heavy: about 0.9 GB of storage and memory each.
+- FP32 Toxic-BERT is fast enough for single messages but heavy, at about 0.9 GB of storage and memory. Per-tensor INT8 removes most of that cost (194 MB APK, 345 MB memory, about 3 times faster) without changing any decision on ConvAbuse; per-channel INT8 must not be used.
 
 ## Limitations
 

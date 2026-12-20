@@ -1,0 +1,249 @@
+{
+  "label": "int8",
+  "device": {
+    "model": "SM-A366B",
+    "manufacturer": "samsung",
+    "android": "16",
+    "sdk": "36",
+    "soc": "SM6475"
+  },
+  "starts": [
+    {
+      "activity_start_ms": 1077,
+      "total_pss_kb_after": 227096,
+      "events": [
+        {
+          "event": "start",
+          "runs": 50,
+          "memory_before": {
+            "pss_kb": 57633,
+            "native_heap_kb": 8086,
+            "java_heap_kb": 21100
+          }
+        },
+        {
+          "event": "load",
+          "load_ms": 1121.137083,
+          "model_copied": true,
+          "model_bytes": 110354266,
+          "memory_after_load": {
+            "pss_kb": 355250,
+            "native_heap_kb": 257323,
+            "java_heap_kb": 29885
+          }
+        },
+        {
+          "event": "latency",
+          "input": "short",
+          "characters": 38,
+          "runs": 50,
+          "toxic": 0.9455705285072327,
+          "median_ms": 12.770417,
+          "p90_ms": 14.570937,
+          "min_ms": 12.268177,
+          "max_ms": 27.542656,
+          "mean_ms": 13.694352100000001
+        },
+        {
+          "event": "latency",
+          "input": "medium",
+          "characters": 142,
+          "runs": 50,
+          "toxic": 0.001393612357787788,
+          "median_ms": 25.681093,
+          "p90_ms": 38.946511,
+          "min_ms": 24.47849,
+          "max_ms": 54.994531,
+          "mean_ms": 28.57267606
+        },
+        {
+          "event": "latency",
+          "input": "long",
+          "characters": 761,
+          "runs": 50,
+          "toxic": 0.00063140201382339,
+          "median_ms": 80.134271,
+          "p90_ms": 94.563333,
+          "min_ms": 78.780364,
+          "max_ms": 115.488958,
+          "mean_ms": 83.33092078
+        },
+        {
+          "event": "done",
+          "memory_after_runs": {
+            "pss_kb": 376796,
+            "native_heap_kb": 258467,
+            "java_heap_kb": 34423
+          }
+        }
+      ]
+    },
+    {
+      "activity_start_ms": 1065,
+      "total_pss_kb_after": 227765,
+      "events": [
+        {
+          "event": "start",
+          "runs": 50,
+          "memory_before": {
+            "pss_kb": 58425,
+            "native_heap_kb": 8085,
+            "java_heap_kb": 21228
+          }
+        },
+        {
+          "event": "load",
+          "load_ms": 782.816145,
+          "model_copied": false,
+          "model_bytes": 110354266,
+          "memory_after_load": {
+            "pss_kb": 353129,
+            "native_heap_kb": 238948,
+            "java_heap_kb": 29961
+          }
+        },
+        {
+          "event": "latency",
+          "input": "short",
+          "characters": 38,
+          "runs": 50,
+          "toxic": 0.9455705285072327,
+          "median_ms": 12.264843,
+          "p90_ms": 12.983073,
+          "min_ms": 11.973646,
+          "max_ms": 13.210729,
+          "mean_ms": 12.38697488
+        },
+        {
+          "event": "latency",
+          "input": "medium",
+          "characters": 142,
+          "runs": 50,
+          "toxic": 0.001393612357787788,
+          "median_ms": 25.1275,
+          "p90_ms": 25.67724,
+          "min_ms": 24.802917,
+          "max_ms": 25.843802,
+          "mean_ms": 25.195920840000003
+        },
+        {
+          "event": "latency",
+          "input": "long",
+          "characters": 761,
+          "runs": 50,
+          "toxic": 0.00063140201382339,
+          "median_ms": 82.188959,
+          "p90_ms": 91.99474,
+          "min_ms": 80.0875,
+          "max_ms": 95.565156,
+          "mean_ms": 83.84226346
+        },
+        {
+          "event": "done",
+          "memory_after_runs": {
+            "pss_kb": 371484,
+            "native_heap_kb": 239678,
+            "java_heap_kb": 34179
+          }
+        }
+      ]
+    },
+    {
+      "activity_start_ms": 1203,
+      "total_pss_kb_after": 233224,
+      "events": [
+        {
+          "event": "start",
+          "runs": 50,
+          "memory_before": {
+            "pss_kb": 57967,
+            "native_heap_kb": 8111,
+            "java_heap_kb": 21840
+          }
+        },
+        {
+          "event": "load",
+          "load_ms": 883.378229,
+          "model_copied": false,
+          "model_bytes": 110354266,
+          "memory_after_load": {
+            "pss_kb": 343751,
+            "native_heap_kb": 238952,
+            "java_heap_kb": 30405
+          }
+        },
+        {
+          "event": "latency",
+          "input": "short",
+          "characters": 38,
+          "runs": 50,
+          "toxic": 0.9455705285072327,
+          "median_ms": 14.299427,
+          "p90_ms": 20.446719,
+          "min_ms": 13.346146,
+          "max_ms": 24.484063,
+          "mean_ms": 15.236461519999994
+        },
+        {
+          "event": "latency",
+          "input": "medium",
+          "characters": 142,
+          "runs": 50,
+          "toxic": 0.001393612357787788,
+          "median_ms": 26.376771,
+          "p90_ms": 44.894739,
+          "min_ms": 24.843282,
+          "max_ms": 67.959115,
+          "mean_ms": 30.081853119999995
+        },
+        {
+          "event": "latency",
+          "input": "long",
+          "characters": 761,
+          "runs": 50,
+          "toxic": 0.00063140201382339,
+          "median_ms": 92.862396,
+          "p90_ms": 95.766354,
+          "min_ms": 82.793489,
+          "max_ms": 97.801667,
+          "mean_ms": 92.93391862000003
+        },
+        {
+          "event": "done",
+          "memory_after_runs": {
+            "pss_kb": 364883,
+            "native_heap_kb": 239804,
+            "java_heap_kb": 34623
+          }
+        }
+      ]
+    }
+  ],
+  "model_info": {
+    "model": "unitary/toxic-bert",
+    "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+    "license": "Apache-2.0",
+    "max_export_error": 2.86102294921875e-06,
+    "variant": "int8",
+    "onnx_sha256": "1194d13025eec65f666f31a40c19ae8bc85dbd371853d1f4b912e3dc4be66533"
+  },
+  "apk_file_bytes": 193878725,
+  "sizes": {
+    "installed_apk_bytes": 193878725,
+    "app_cache_kb": 107884
+  },
+  "summary": {
+    "first_load_ms": 1121.137083,
+    "first_load_copied_model": true,
+    "later_load_ms_median": 833.0971870000001,
+    "latency_median_ms": {
+      "short": 12.770417,
+      "medium": 25.681093,
+      "long": 82.188959
+    },
+    "pss_after_load_mb_median": 344.8525390625,
+    "total_pss_mb_after_median": 222.4267578125,
+    "installed_apk_mb": 193.878725,
+    "app_cache_mb": 105.35546875
+  }
+}

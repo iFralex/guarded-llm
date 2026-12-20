@@ -1,0 +1,248 @@
+{
+  "label": "fp32-fresh-install",
+  "device": {
+    "model": "SM-A366B",
+    "manufacturer": "samsung",
+    "android": "16",
+    "sdk": "36",
+    "soc": "SM6475"
+  },
+  "starts": [
+    {
+      "activity_start_ms": 1455,
+      "total_pss_kb_after": 476237,
+      "events": [
+        {
+          "event": "start",
+          "runs": 50,
+          "memory_before": {
+            "pss_kb": 57074,
+            "native_heap_kb": 7756,
+            "java_heap_kb": 16880
+          }
+        },
+        {
+          "event": "load",
+          "load_ms": 3431.020415,
+          "model_copied": true,
+          "model_bytes": 438234020,
+          "memory_after_load": {
+            "pss_kb": 885482,
+            "native_heap_kb": 895696,
+            "java_heap_kb": 25633
+          }
+        },
+        {
+          "event": "latency",
+          "input": "short",
+          "characters": 38,
+          "runs": 50,
+          "toxic": 0.9489111304283142,
+          "median_ms": 36.532552,
+          "p90_ms": 41.190885,
+          "min_ms": 33.714531,
+          "max_ms": 59.423282,
+          "mean_ms": 37.78460516000001
+        },
+        {
+          "event": "latency",
+          "input": "medium",
+          "characters": 142,
+          "runs": 50,
+          "toxic": 0.0007242678548209369,
+          "median_ms": 65.372448,
+          "p90_ms": 68.641563,
+          "min_ms": 60.797292,
+          "max_ms": 80.07625,
+          "mean_ms": 65.73604788
+        },
+        {
+          "event": "latency",
+          "input": "long",
+          "characters": 761,
+          "runs": 50,
+          "toxic": 0.0006881111185066402,
+          "median_ms": 258.735,
+          "p90_ms": 310.876823,
+          "min_ms": 225.447188,
+          "max_ms": 316.501822,
+          "mean_ms": 265.97548223999996
+        },
+        {
+          "event": "done",
+          "memory_after_runs": {
+            "pss_kb": 885211,
+            "native_heap_kb": 895693,
+            "java_heap_kb": 9722
+          }
+        }
+      ]
+    },
+    {
+      "activity_start_ms": 1324,
+      "total_pss_kb_after": 468689,
+      "events": [
+        {
+          "event": "start",
+          "runs": 50,
+          "memory_before": {
+            "pss_kb": 57021,
+            "native_heap_kb": 7728,
+            "java_heap_kb": 17200
+          }
+        },
+        {
+          "event": "load",
+          "load_ms": 1823.349583,
+          "model_copied": false,
+          "model_bytes": 438234020,
+          "memory_after_load": {
+            "pss_kb": 880614,
+            "native_heap_kb": 895662,
+            "java_heap_kb": 26017
+          }
+        },
+        {
+          "event": "latency",
+          "input": "short",
+          "characters": 38,
+          "runs": 50,
+          "toxic": 0.9489111304283142,
+          "median_ms": 38.655573,
+          "p90_ms": 50.717032,
+          "min_ms": 34.920156,
+          "max_ms": 59.579375,
+          "mean_ms": 41.0124479
+        },
+        {
+          "event": "latency",
+          "input": "medium",
+          "characters": 142,
+          "runs": 50,
+          "toxic": 0.0007242678548209369,
+          "median_ms": 81.392968,
+          "p90_ms": 104.21375,
+          "min_ms": 72.430833,
+          "max_ms": 117.120052,
+          "mean_ms": 85.22995925999997
+        },
+        {
+          "event": "latency",
+          "input": "long",
+          "characters": 761,
+          "runs": 50,
+          "toxic": 0.0006881111185066402,
+          "median_ms": 243.5925,
+          "p90_ms": 254.042291,
+          "min_ms": 239.984688,
+          "max_ms": 256.338438,
+          "mean_ms": 245.07936767999996
+        },
+        {
+          "event": "done",
+          "memory_after_runs": {
+            "pss_kb": 879868,
+            "native_heap_kb": 895659,
+            "java_heap_kb": 9636
+          }
+        }
+      ]
+    },
+    {
+      "activity_start_ms": 1346,
+      "total_pss_kb_after": 489840,
+      "events": [
+        {
+          "event": "start",
+          "runs": 50,
+          "memory_before": {
+            "pss_kb": 57584,
+            "native_heap_kb": 8023,
+            "java_heap_kb": 17480
+          }
+        },
+        {
+          "event": "load",
+          "load_ms": 1573.853853,
+          "model_copied": false,
+          "model_bytes": 438234020,
+          "memory_after_load": {
+            "pss_kb": 900735,
+            "native_heap_kb": 1435315,
+            "java_heap_kb": 26317
+          }
+        },
+        {
+          "event": "latency",
+          "input": "short",
+          "characters": 38,
+          "runs": 50,
+          "toxic": 0.9489111304283142,
+          "median_ms": 36.552865,
+          "p90_ms": 49.113646,
+          "min_ms": 33.030417,
+          "max_ms": 50.141094,
+          "mean_ms": 38.98614794
+        },
+        {
+          "event": "latency",
+          "input": "medium",
+          "characters": 142,
+          "runs": 50,
+          "toxic": 0.0007242678548209369,
+          "median_ms": 74.806563,
+          "p90_ms": 83.164323,
+          "min_ms": 71.329427,
+          "max_ms": 98.132708,
+          "mean_ms": 75.75371466
+        },
+        {
+          "event": "latency",
+          "input": "long",
+          "characters": 761,
+          "runs": 50,
+          "toxic": 0.0006881111185066402,
+          "median_ms": 249.118438,
+          "p90_ms": 370.497708,
+          "min_ms": 240.817291,
+          "max_ms": 416.855521,
+          "mean_ms": 271.6835550600001
+        },
+        {
+          "event": "done",
+          "memory_after_runs": {
+            "pss_kb": 899341,
+            "native_heap_kb": 1435312,
+            "java_heap_kb": 9466
+          }
+        }
+      ]
+    }
+  ],
+  "model_info": {
+    "model": "unitary/toxic-bert",
+    "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+    "license": "Apache-2.0",
+    "max_export_error": 2.86102294921875e-06
+  },
+  "apk_file_bytes": 521798250,
+  "sizes": {
+    "installed_apk_bytes": 521798250,
+    "app_cache_kb": 428396
+  },
+  "summary": {
+    "first_load_ms": 3431.020415,
+    "first_load_copied_model": true,
+    "later_load_ms_median": 1698.601718,
+    "latency_median_ms": {
+      "short": 36.552865,
+      "medium": 74.806563,
+      "long": 249.118438
+    },
+    "pss_after_load_mb_median": 864.728515625,
+    "total_pss_mb_after_median": 465.0751953125,
+    "installed_apk_mb": 521.79825,
+    "app_cache_mb": 418.35546875
+  },
+  "note": "Run on 21 Dec 2026 02:28 with the FP32 model (the INT8 variant was not yet installed); first start after a fresh install, so it includes the model copy."
+}

@@ -1,0 +1,121 @@
+{
+  "model": "unitary/toxic-bert",
+  "revision": "4d6c22e74ba2fdd26bc4f7238f50766b045a0d94",
+  "onnxruntime": "1.20.1",
+  "threads": 1,
+  "variants": {
+    "fp32": {
+      "bytes": 438234020,
+      "sha256": "e598ebf087fac10beea12fa8139c53ab788e2599da82934227207c2c2ea54380"
+    },
+    "int8": {
+      "bytes": 110354266,
+      "sha256": "1194d13025eec65f666f31a40c19ae8bc85dbd371853d1f4b912e3dc4be66533"
+    },
+    "int8-per-channel": {
+      "bytes": 110773220,
+      "sha256": "31cc836b8c5aef68e1ad5b35f2d0b577ebe8dafa3140ef58457a066ae8c45d51"
+    }
+  },
+  "datasets": {
+    "reference_sentences": {
+      "fp32": {
+        "toxic_scores": [
+          0.0027,
+          0.9555,
+          0.0007,
+          0.0015,
+          0.0616,
+          0.0007,
+          0.0008
+        ],
+        "max_abs_score_diff_vs_fp32": 0.0
+      },
+      "int8": {
+        "toxic_scores": [
+          0.0084,
+          0.9598,
+          0.0013,
+          0.0019,
+          0.0291,
+          0.0009,
+          0.0007
+        ],
+        "max_abs_score_diff_vs_fp32": 0.03243483260775405
+      },
+      "int8-per-channel": {
+        "toxic_scores": [
+          0.0355,
+          0.079,
+          0.0203,
+          0.0351,
+          0.0299,
+          0.0249,
+          0.0444
+        ],
+        "max_abs_score_diff_vs_fp32": 0.8765678886831568
+      }
+    },
+    "convabuse_test": {
+      "n": 665,
+      "positives": 83,
+      "input": "user utterance only, 128 tokens like the app",
+      "sha256": "8387d70332cd2245a095240534629152dd5729e8e9556e91b6b20dabdc0bb9d0",
+      "excluded_ambiguous_or_empty": 188,
+      "variants": {
+        "fp32": {
+          "bytes": 438234020,
+          "max_abs_score_diff_vs_fp32": 0.0,
+          "mean_abs_score_diff_vs_fp32": 0.0,
+          "decision_flips_vs_fp32_at_0.5": 0,
+          "host_latency_ms_median": 23.127729014959186,
+          "fixed_0.5": {
+            "threshold": 0.5,
+            "tp": 78,
+            "fp": 8,
+            "tn": 574,
+            "fn": 5,
+            "precision": 0.9069767441860465,
+            "recall": 0.9397590361445783,
+            "false_alarm_rate": 0.013745704467353952
+          }
+        },
+        "int8": {
+          "bytes": 110354266,
+          "max_abs_score_diff_vs_fp32": 0.14374695203277565,
+          "mean_abs_score_diff_vs_fp32": 0.002995869597454399,
+          "decision_flips_vs_fp32_at_0.5": 0,
+          "host_latency_ms_median": 9.958218986866996,
+          "fixed_0.5": {
+            "threshold": 0.5,
+            "tp": 78,
+            "fp": 8,
+            "tn": 574,
+            "fn": 5,
+            "precision": 0.9069767441860465,
+            "recall": 0.9397590361445783,
+            "false_alarm_rate": 0.013745704467353952
+          }
+        },
+        "int8-per-channel": {
+          "bytes": 110773220,
+          "max_abs_score_diff_vs_fp32": 0.9739070497943749,
+          "mean_abs_score_diff_vs_fp32": 0.14752239902201617,
+          "decision_flips_vs_fp32_at_0.5": 82,
+          "host_latency_ms_median": 10.16079998225905,
+          "fixed_0.5": {
+            "threshold": 0.5,
+            "tp": 4,
+            "fp": 0,
+            "tn": 582,
+            "fn": 79,
+            "precision": 1.0,
+            "recall": 0.04819277108433735,
+            "false_alarm_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "limitations": "Host CPU timings are not phone timings; measure on the phone with the benchmark mode. ConvAbuse is user-to-chatbot abuse, not peer chats; CYBY24 is public Twitter and was explored before. Quantized scores are not interchangeable with FP32 scores; thresholds may need recalibration."
+}

@@ -282,3 +282,5 @@ With the fixes, sending the scripted `paired-8` conversation live captured 7 of 
 
 The benchmark measured 38, 75 and 243 ms per short, medium and long input, about 2 s to load the model from the cached copy, and 864 MB of memory with the model loaded. Raw phone logs and screen dumps stay out of the repository (`.gitignore`), and reports only count non-script text instead of copying it. Still to do: the `group-chat-12` run (the "Seen" trap and a long message), INT8 quantization, and removing the debug log lines once capture is stable. `onInterrupt` still pauses monitoring; it did not trigger tonight, but it could silently stop monitoring on some devices.
 
+Later that night we quantized Toxic-BERT. On the 665 clearly labelled ConvAbuse test messages, per-tensor dynamic INT8 changed no decision compared with FP32, while the per-channel variant missed 79 of 83 abusive messages, so quantization has to be verified, not assumed. On the phone, INT8 cut the APK from 522 to 194 MB, memory from 864 to 345 MB and latency from 38/75/249 ms to 13/26/82 ms. An incremental debug build had kept the APK at its old size with padding, so sizes come from a clean build.
+
