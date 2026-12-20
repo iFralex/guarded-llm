@@ -22,7 +22,17 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        startBenchmarkIfRequested(intent)
         setContent { MaterialTheme { AppScreen() } }
+    }
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        startBenchmarkIfRequested(intent)
+    }
+    /** Debug builds only: adb shell am start -S -W -n org.guardedllm.app/.MainActivity --ei benchmark_runs 50 */
+    private fun startBenchmarkIfRequested(intent: Intent?) {
+        val runs = intent?.getIntExtra("benchmark_runs", 0) ?: 0
+        if (runs > 0) Benchmark.start(this, runs)
     }
 }
 
@@ -58,6 +68,7 @@ class MainActivity : ComponentActivity() {
         if (mode == Monitoring.Mode.PAUSED) Button(onClick = { Monitoring.setMode(Monitoring.Mode.ACTIVE) }) { Text("Resume") }
         if (mode != Monitoring.Mode.STOPPED) OutlinedButton(onClick = { Monitoring.setMode(Monitoring.Mode.STOPPED) }) { Text("Stop monitoring") }
         Text("Instagram may not expose chat messages to accessibility services. Detection is experimental and incomplete.")
+        if (ResearchLog.available(context)) ResearchSection()
     } }
     if (disclosure) AlertDialog(onDismissRequest = { disclosure = false }, title = { Text("Access to Instagram content") }, text = {
         Text("When enabled, this service reads visible text identified as chat messages in Instagram and analyzes it on this device. It may see sensitive content. Conversation text is not saved or sent to a server. Only enable this for your own device and test conversations. Monitoring can be paused or stopped here. Android will ask you to enable the accessibility service in Settings.")
@@ -67,4 +78,19 @@ class MainActivity : ComponentActivity() {
         if (Build.VERSION.SDK_INT >= 33) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
     }) { Text("I agree and continue") } }, dismissButton = { TextButton(onClick = { disclosure = false }) { Text("Cancel") } })
+}
+
+/** Debug builds only. Controls the local research log used for the capture experiments. */
+@Composable fun ResearchSection() {
+    val context = LocalContext.current
+    val enabled by ResearchLog.enabled.collectAsStateWithLifecycle()
+    val entries by ResearchLog.entries.collectAsStateWithLifecycle()
+    HorizontalDivider()
+    Text("Research log (debug build)", style = MaterialTheme.typography.titleLarge)
+    Text("When on, analysed text and scores are saved on this phone for the capture experiment. Use only test accounts and invented messages, and clear the log after pulling it.")
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Switch(checked = enabled, onCheckedChange = { ResearchLog.enabled.value = it })
+        Text(if (enabled) "Logging on · $entries entries this session" else "Logging off")
+    }
+    OutlinedButton(onClick = { ResearchLog.clear(context) }) { Text("Clear research log") }
 }

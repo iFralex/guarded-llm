@@ -17,7 +17,7 @@ object Monitoring {
     private val classifierLock = Mutex()
     private var classifier: OnnxToxicityClassifier? = null
     private val seen = LinkedHashSet<Int>()
-    private val pending = ArrayDeque<String>()
+    private val pending = ArrayDeque<Pair<String, Direction>>()
     private var generation = 0L
     private var busy = false
     val mode = MutableStateFlow(Mode.STOPPED)
@@ -37,20 +37,22 @@ object Monitoring {
         if (text.isBlank()) { status.value = "Enter some text first."; return }
         scope.launch {
             try {
-                val output = classify(context, text.take(4096))
+                val bounded = text.take(4096)
+                val output = classify(context, bounded)
+                ResearchLog.record(context, "manual", bounded, null, output)
                 _result.value = output
                 status.value = message(output)
             } catch (_: Exception) { status.value = "Model unavailable. Prepare the model assets and rebuild the app." }
         }
     }
-    @Synchronized fun submitVisible(context: Context, text: String) {
+    @Synchronized fun submitVisible(context: Context, text: String, direction: Direction = Direction.UNKNOWN) {
         if (mode.value != Mode.ACTIVE || text.isBlank()) return
         val bounded = text.take(4096)
         val hash = bounded.hashCode()
         if (hash in seen || pending.size >= 20) return
         seen.add(hash)
         if (seen.size > 128) seen.remove(seen.first())
-        pending.addLast(bounded)
+        pending.addLast(bounded to direction)
         if (!busy) {
             busy = true
             scope.launch { drain(context.applicationContext) }
@@ -67,7 +69,9 @@ object Monitoring {
                 else Pair(generation, pending.removeFirst())
             } ?: return
             try {
-                val output = classify(context, next.second)
+                val (text, direction) = next.second
+                val output = classify(context, text)
+                ResearchLog.record(context, "capture", text, direction, output)
                 synchronized(this) {
                     if (generation == next.first && mode.value == Mode.ACTIVE) {
                         _result.value = output

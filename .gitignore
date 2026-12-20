@@ -22,3 +22,7 @@ data/external/
 artifacts/
 
 .modern-deps/
+
+# Raw phone logs and screen dumps can contain private text: never commit them.
+reports/*.jsonl
+reports/ui-*.xml

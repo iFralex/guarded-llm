@@ -63,14 +63,34 @@ class BertTokenizer(vocabulary: List<String>, private val maxLength: Int = 128) 
 class OnnxToxicityClassifier(context: Context) : TextClassifier, AutoCloseable {
     private val env = OrtEnvironment.getEnvironment()
     private val tokenizer = BertTokenizer(context.assets.open("model/vocab.txt").bufferedReader().use { it.readLines() })
+    /** True when this instance had to copy the model out of the APK (first start or a changed model). */
+    var modelCopied = false
+        private set
+    var modelBytes = 0L
+        private set
     private val session: OrtSession = run {
         // Stage model bytes, never conversation data, to avoid loading the entire model into a Java byte array.
         val modelFile = File(context.cacheDir, "toxic-bert.onnx")
         val temporary = File(context.cacheDir, "toxic-bert.onnx.tmp")
-        context.assets.open("model/toxic-bert.onnx").use { input ->
-            temporary.outputStream().use { output -> input.copyTo(output) }
+        // The asset is stored uncompressed (noCompress "onnx"), so its length is known without reading it.
+        // Reuse the staged copy when it matches, instead of re-copying hundreds of MB on every start.
+        // The stamp also records the APK install time, so reinstalling a different model always re-copies.
+        val assetBytes = try { context.assets.openFd("model/toxic-bert.onnx").use { it.length } } catch (_: Exception) { -1L }
+        val installed = try { context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime } catch (_: Exception) { -1L }
+        val stampFile = File(context.cacheDir, "toxic-bert.onnx.stamp")
+        val stamp = "$assetBytes:$installed"
+        val reusable = assetBytes >= 0 && installed >= 0 && modelFile.exists() && modelFile.length() == assetBytes &&
+            stampFile.exists() && stampFile.readText() == stamp
+        if (!reusable) {
+            context.assets.open("model/toxic-bert.onnx").use { input ->
+                temporary.outputStream().use { output -> input.copyTo(output) }
+            }
+            modelFile.delete()
+            check(temporary.renameTo(modelFile)) { "Cannot prepare model file" }
+            stampFile.writeText(stamp)
+            modelCopied = true
         }
-        check(temporary.renameTo(modelFile)) { "Cannot prepare model file" }
+        modelBytes = modelFile.length()
         OrtSession.SessionOptions().use { options -> env.createSession(modelFile.absolutePath, options) }
     }
     private val labels = listOf("toxic", "severe_toxic", "obscene", "threat", "insult", "identity_hate")

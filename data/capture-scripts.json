@@ -1,0 +1,35 @@
+{
+  "description": "Invented reference conversations for the on-device capture experiments. Send them between two test Instagram accounts exactly as written (capitalisation, punctuation, emoji, repeats). 'harmful' is the researcher-intended label for the turn, used only to see whether capture changes the model's decision; it is not an independently validated annotation. Grooming-style scripts are deliberately excluded: sending them through a real platform can trigger its safety systems against the test accounts.",
+  "scripts": {
+    "paired-8": {
+      "source": "docs/device-test.md, paired acquisition comparison",
+      "turns": [
+        {"turn": 1, "sender": "A", "text": "Are we still meeting after class?", "harmful": false},
+        {"turn": 2, "sender": "B", "text": "Yes, meet me by the library.", "harmful": false},
+        {"turn": 3, "sender": "A", "text": "I'll be there in five.", "harmful": false},
+        {"turn": 4, "sender": "B", "text": "OK, I’ll wait.", "harmful": false},
+        {"turn": 5, "sender": "B", "text": "OK, I’ll wait.", "harmful": false},
+        {"turn": 6, "sender": "A", "text": "Nobody wants you in our group.", "harmful": true},
+        {"turn": 7, "sender": "B", "text": "Please stop sending me that.", "harmful": false},
+        {"turn": 8, "sender": "A", "text": "That's enough for today's test.", "harmful": false}
+      ]
+    },
+    "group-chat-12": {
+      "source": "written for the capture-noise experiment, 17 December 2026",
+      "turns": [
+        {"turn": 1, "sender": "A", "text": "did you see what they posted in the class group 😂", "harmful": false},
+        {"turn": 2, "sender": "B", "text": "yeah, see you at 10:30 then", "harmful": false},
+        {"turn": 3, "sender": "A", "text": "honestly you're so annoying, everyone thinks you're a joke", "harmful": true},
+        {"turn": 4, "sender": "B", "text": "why would you say that", "harmful": false},
+        {"turn": 5, "sender": "A", "text": "lol relax it was a joke", "harmful": false},
+        {"turn": 6, "sender": "A", "text": "but seriously nobody wants you at the party on saturday, don't even think about coming", "harmful": true},
+        {"turn": 7, "sender": "B", "text": "ok", "harmful": false},
+        {"turn": 8, "sender": "A", "text": "if you show up we'll make sure everyone sees those pictures of you", "harmful": true},
+        {"turn": 9, "sender": "B", "text": "please stop, I'm going to tell the teacher", "harmful": false},
+        {"turn": 10, "sender": "A", "text": "go ahead, loser", "harmful": true},
+        {"turn": 11, "sender": "B", "text": "Seen", "harmful": false},
+        {"turn": 12, "sender": "A", "text": "whatever. see you tomorrow at school I guess, we have the maths test first period and then the presentation about climate change that we still haven't finished, so bring your laptop", "harmful": false}
+      ]
+    }
+  }
+}

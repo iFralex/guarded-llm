@@ -251,3 +251,34 @@ We downloaded the English FBK WhatsApp translation, available BullyBench files a
 We tested 595 WhatsApp messages with unambiguous harasser or defender roles, both alone and with up to three prior turns. An initial context implementation could truncate away the target, so we corrected it to retain the target and drop the oldest preceding turns, then discarded and reran those three reports. Toxic-BERT omitted at least one preceding turn for 72 inputs, Phocinae for four and RoBERTa for none. This is a role-play dataset and role is not a harmfulness label.
 
 SENTINEL contains 50 scripted stage-labeled conversations, but only 36 distinct complete texts and six distinct actor utterances. Its published manifest SHA-256 did not match the file, although the downloaded bytes matched the pinned GitHub blob. At their prior thresholds, Phocinae flagged 11 of the 50, while compAnIon, eSPD MobileBERT, RoBERTa and Toxic-BERT flagged none. There are no separately labeled benign controls, and early-stage content alone need not indicate harmful intent. Therefore these counts do not estimate false alarms or real-world detection accuracy. The [full record](team-datasets-evaluation.md) contains exact versions, limitations, reports and reproduction steps.
+
+## 2 December 2026 — first physical-phone test
+
+*Recorded by Pelinsu Topaloglu.*
+
+We built the debug APK on an Intel Mac and ran it on a Samsung Galaxy A36 with Android 16 and Instagram 457, using two test accounts and invented messages. PyTorch 2.5.1 has no Intel macOS wheels, so the model was exported with torch 2.2.2; the ONNX parity check still passed with a maximum logit difference of 2.9 × 10⁻⁶.
+
+Manual analysis worked offline and quickly: about 55–60 ms per analysis after warm-up and about one second for the first analysis. The footprint is the main practical concern: the APK is about 522 MB, the app copies the 438 MB model into its cache, and memory reached about 920 MB with the model loaded.
+
+Instagram monitoring captured nothing. A `uiautomator` dump showed that the app recognised the chat composer, but message text in this Instagram version sits in nodes without resource IDs; `message_content` is an empty container. None of the three candidate IDs matched, so coverage was zero messages. This confirms the earlier caution that the identifiers were unverified hypotheses. The full record is in [device-test.md](device-test.md#results--2-december-2026).
+
+## 17 December 2026 — capture fix and on-device measurement tools
+
+*Recorded by Pelinsu Topaloglu.*
+
+We moved the extraction rules out of the accessibility service into `MessageExtraction.kt`, which works on a plain copy of the accessibility tree so the rules can be unit-tested without a phone. The service now reads unlabelled text inside `message_content` containers, still never reads editable, password or invisible nodes, and drops timestamps and status lines ("Seen", "Visualizzato", "Görüldü" and similar) inside bubbles. Nine JVM tests model the dumped Instagram 457 tree. The filter lists are heuristics and must be re-checked against real dumps, including in other interface languages. Each captured message also gets a sent/received guess from its bubble's horizontal position; this has to be validated on the phone before it is used for anything.
+
+The classifier previously re-copied the 438 MB model into the cache on every app start. It now reuses the cached copy when its size and the APK install time match.
+
+For the capture and resource experiments we added two debug-only tools. A research log, off by default and absent from release builds, stores each text the classifier received with its score in app-private storage, so captured text can be compared with the scripted reference conversation. A benchmark mode, started over `adb`, measures model load time, per-message latency on three fixed invented inputs and memory, and writes the results to logcat. As a comparison baseline we re-implemented the screen-text traversal of AWARE-Light (Teng et al., CHI '24), whose current source is `awareframework/aware-light-client` under Apache-2.0; the repository linked in the paper is no longer public. When the research log is on, the app also records what this method would store for each changed screen, so both capture methods are measured on the same events. The real AWARE-Light app uploads directly to a MySQL server and its local screen-text table is readable only by apps signed with AWARE's key, so running the app itself needs a database and is left as an optional validation step. We also added a script that makes INT8 variants of Toxic-BERT and compares them with FP32 on the public ConvAbuse test split, and a script that drives the benchmark over `adb`. The procedures are in [on-device-evaluation.md](on-device-evaluation.md). Results will be added after they are run on the phone.
+
+## 21 December 2026 — capture works on the phone
+
+*Recorded by Pelinsu Topaloglu.*
+
+The first build of the new capture code still captured nothing, and debug logging showed why: on this Samsung phone with Android 16, `rootInActiveWindow` returned null for every Instagram event, so the service had never read a screen, on 2 December either. After adding `flagRetrieveInteractiveWindows` and re-enabling the service, the root became available; the service now also falls back to the event's source node and the interactive-window list. A new `uiautomator` dump then showed that Instagram had moved its chat to a Compose list: `message_content` no longer existed and messages were unlabelled TextViews inside `direct_thread_lazy_column_host`. We changed the extraction to read that list, guess the sender from each message's position, and filter Turkish dates and delivery lines; a JVM test now reproduces the dumped structure.
+
+With the fixes, reading the scripted `paired-8` chat captured 7 of 8 turns (the deliberate repeat is dropped by design), with every sender guess correct and only one stray username. The phone's scores matched the Mac's to four decimals. The AWARE-style baseline captured all 8 turns but stored 2,872 screens and 235 unrelated phrases, including names and previews from the inbox, which is a concrete privacy cost of full-screen capture. The harmful turn, "Nobody wants you in our group.", was captured correctly but scored only 0.062, so the remaining weakness is the model's blindness to exclusion without insults.
+
+The benchmark measured 38, 75 and 243 ms per short, medium and long input, about 2 s to load the model from the cached copy, and 864 MB of memory with the model loaded. Raw phone logs and screen dumps stay out of the repository (`.gitignore`), and reports only count non-script text instead of copying it. Still to do: the live `group-chat-12` run, INT8 quantization, and removing the debug log lines once capture is stable. `onInterrupt` still pauses monitoring; it did not trigger tonight, but it could silently stop monitoring on some devices.
+
