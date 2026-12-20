@@ -81,7 +81,7 @@ Expect this to take one to two hours. Note that the source repository linked in 
 
 ### Run of 21 December 2026
 
-Samsung Galaxy A36 (SM-A366B, Snapdragon SM6475), Android 16, Instagram with a Turkish interface, debug APK built from this branch. Test account A was logged in on the phone and test account B sent from a browser. The `paired-8` messages had been sent earlier, so this run measures capture while **reading an existing conversation**; live arrival (`group-chat-12`) is not yet measured. The logged session also included moving through Instagram's inbox, which affects the AWARE-style volume below.
+Samsung Galaxy A36 (SM-A366B, Snapdragon SM6475), Android 16, Instagram with a Turkish interface, debug APK built from this branch. Test account A was logged in on the phone and test account B sent from a browser. The `paired-8` script was sent **live**: the prototype's captures arrive 10–15 seconds apart in conversation order (01:49–01:51), as each message appeared. The research log covered the whole session from 01:04 to 01:51, including an earlier attempt before the fixes (when the AWARE-style method recorded the messages and the prototype captured nothing) and moving through Instagram's inbox, so the AWARE-style volume below covers that whole session.
 
 Two capture problems had to be fixed on the phone first:
 
@@ -97,7 +97,7 @@ Two capture problems had to be fixed on the phone first:
 | Non-script text captured | – | 3 (two older test messages and one username) | 235 unique phrases, including inbox names and previews of other chats |
 | Volume stored | – | 10 short texts | 2,872 screens, 9,002 phrases, 164,664 characters |
 | Decisions changed vs clean text | – | 0 | – |
-| `group-chat-12` (live arrival) | – | not yet run | not yet run |
+| `group-chat-12` ("Seen" trap, long message) | – | not yet run | not yet run |
 
 **Model check.** For all 7 captured messages, the score on the phone equals the score of the same ONNX model on the Mac to four decimals. The Kotlin tokenizer and Android runtime reproduce the reference model, and capture did not change any decision. The only harmful turn, "Nobody wants you in our group.", was captured correctly but scored **0.062 on the phone and on clean text**, so no alert was raised. A plain insult from an earlier test, "You are horrible", scored 0.957. Toxic-BERT reacts to insulting words, not to exclusion phrased politely.
 

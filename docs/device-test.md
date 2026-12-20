@@ -92,7 +92,7 @@ The service now reads the unlabelled text inside `message_content` containers, d
 
 | Measure | Before fix | After fix |
 | --- | --- | --- |
-| Visible reference turns captured (of 8) | 0 | 7 (21 Dec, reading an existing chat) |
+| Visible reference turns captured (of 8) | 0 | 7 (21 Dec, messages arriving live) |
 | Intended repeat (turns 4–5) captured twice | no | no; dropped by the duplicate filter, as expected |
 | Unwanted duplicates | – | 0 |
 | Interface text passed to the model | – | 1 username; 2 older test messages also captured |
