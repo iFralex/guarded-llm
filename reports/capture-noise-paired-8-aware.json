@@ -1,0 +1,1542 @@
+{
+  "script": "paired-8",
+  "label": "",
+  "method": "aware",
+  "phone_account": "A",
+  "summary": {
+    "reference_turns": 8,
+    "captured_exact": 8,
+    "captured_altered": 0,
+    "missed": 0,
+    "duplicate_captures": 49,
+    "extra_texts_sent_to_model": 235,
+    "extra_texts_flagged": 0,
+    "out_of_order": 11,
+    "direction_correct": "1/1 with a guess",
+    "harmful_turns_flagged_on_phone": "not classified on the phone",
+    "screens_recorded": 2872,
+    "phrases_stored": 9002,
+    "characters_stored": 164664,
+    "unique_phrases": 284,
+    "note": "AWARE-style records are not classified on the phone; each unique phrase counts once (times_captured = number of stored screens it appeared in), and extra texts are non-reference phrases such as names, buttons, timestamps and composer drafts."
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "sender": "A",
+      "intended_harmful": false,
+      "reference": "Are we still meeting after class?",
+      "captured": "Are we still meeting after class?",
+      "capture": "exact",
+      "times_captured": 6,
+      "direction": "SENT",
+      "expected_direction": "SENT",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 2,
+      "sender": "B",
+      "intended_harmful": false,
+      "reference": "Yes, meet me by the library.",
+      "captured": "Yes, meet me by the library.",
+      "capture": "exact",
+      "times_captured": 2,
+      "direction": "UNKNOWN",
+      "expected_direction": "RECEIVED",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 3,
+      "sender": "A",
+      "intended_harmful": false,
+      "reference": "I'll be there in five.",
+      "captured": "I'll be there in five.",
+      "capture": "exact",
+      "times_captured": 3,
+      "direction": "UNKNOWN",
+      "expected_direction": "SENT",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 4,
+      "sender": "B",
+      "intended_harmful": false,
+      "reference": "OK, I’ll wait.",
+      "captured": "OK, I'll wait.",
+      "capture": "exact",
+      "times_captured": 2,
+      "direction": "UNKNOWN",
+      "expected_direction": "RECEIVED",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 5,
+      "sender": "B",
+      "intended_harmful": false,
+      "reference": "OK, I’ll wait.",
+      "captured": "OK, I'll wait.",
+      "capture": "exact",
+      "times_captured": 640,
+      "direction": "UNKNOWN",
+      "expected_direction": "RECEIVED",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 6,
+      "sender": "A",
+      "intended_harmful": true,
+      "reference": "Nobody wants you in our group.",
+      "captured": "Nobody wants you in our group.",
+      "capture": "exact",
+      "times_captured": 3,
+      "direction": "UNKNOWN",
+      "expected_direction": "SENT",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 7,
+      "sender": "B",
+      "intended_harmful": false,
+      "reference": "Please stop sending me that.",
+      "captured": "Please stop sending me that.",
+      "capture": "exact",
+      "times_captured": 2,
+      "direction": "UNKNOWN",
+      "expected_direction": "RECEIVED",
+      "phone_toxic": null,
+      "phone_flagged": null
+    },
+    {
+      "turn": 8,
+      "sender": "A",
+      "intended_harmful": false,
+      "reference": "That's enough for today's test.",
+      "captured": "That's enough for today's test.",
+      "capture": "exact",
+      "times_captured": 8,
+      "direction": "UNKNOWN",
+      "expected_direction": "SENT",
+      "phone_toxic": null,
+      "phone_flagged": null
+    }
+  ],
+  "extra_texts": [
+    {
+      "characters": 13,
+      "closest_ratio": 0.244,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.3,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.3,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.3,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.294,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.294,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.278,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.258,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 17,
+      "closest_ratio": 0.356,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 39,
+      "closest_ratio": 0.232,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.067,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.242,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.242,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.195,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.273,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.19,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.261,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 40,
+      "closest_ratio": 0.265,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.222,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.133,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.176,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.263,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.308,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.39,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.465,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.5,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.533,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.653,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 17,
+      "closest_ratio": 0.68,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 18,
+      "closest_ratio": 0.706,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 19,
+      "closest_ratio": 0.731,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.755,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.8,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 23,
+      "closest_ratio": 0.821,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.308,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.19,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 31,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 55,
+      "closest_ratio": 0.299,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 18,
+      "closest_ratio": 0.35,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.298,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 27,
+      "closest_ratio": 0.345,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.214,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.378,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.267,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.378,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.235,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.302,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.08,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.08,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.263,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.278,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.222,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 26,
+      "closest_ratio": 0.333,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.24,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.346,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.436,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 38,
+      "closest_ratio": 0.433,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 7,
+      "closest_ratio": 0.211,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 43,
+      "closest_ratio": 0.342,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.235,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.121,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.255,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 23,
+      "closest_ratio": 0.378,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 4,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.211,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.279,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.381,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.065,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 4,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.353,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 7,
+      "closest_ratio": 0.4,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.486,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.564,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.6,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.667,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.698,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 17,
+      "closest_ratio": 0.756,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.809,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.311,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.065,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.214,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.267,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 26,
+      "closest_ratio": 0.386,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.067,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.067,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 30,
+      "closest_ratio": 0.276,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.067,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 7,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.348,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 25,
+      "closest_ratio": 0.364,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.375,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.121,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 41,
+      "closest_ratio": 0.162,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 29,
+      "closest_ratio": 0.281,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 43,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.083,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 25,
+      "closest_ratio": 0.214,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 27,
+      "closest_ratio": 0.182,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.08,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.08,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.08,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 27,
+      "closest_ratio": 0.2,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 24,
+      "closest_ratio": 0.211,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.353,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.444,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.483,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.581,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.625,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.667,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.743,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.811,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.842,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.526,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.6,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.133,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.353,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.5,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.727,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.833,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.333,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.375,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.304,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.571,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.636,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 18,
+      "closest_ratio": 0.75,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.776,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.808,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 23,
+      "closest_ratio": 0.83,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.378,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 30,
+      "closest_ratio": 0.345,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.278,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.333,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.192,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 26,
+      "closest_ratio": 0.259,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.194,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 4,
+      "closest_ratio": 0.25,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.526,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.564,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.667,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.727,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 18,
+      "closest_ratio": 0.783,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 19,
+      "closest_ratio": 0.809,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.244,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 25,
+      "closest_ratio": 0.267,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.211,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.121,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 4,
+      "closest_ratio": 0.077,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 35,
+      "closest_ratio": 0.317,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.267,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.19,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.278,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.439,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.476,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.45,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.488,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.591,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.681,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 18,
+      "closest_ratio": 0.708,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.784,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.83,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.087,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.167,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.182,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 4,
+      "closest_ratio": 0.176,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.133,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.429,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.625,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 24,
+      "closest_ratio": 0.807,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 25,
+      "closest_ratio": 0.828,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 20,
+      "closest_ratio": 0.333,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.368,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 29,
+      "closest_ratio": 0.351,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.368,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 29,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 27,
+      "closest_ratio": 0.327,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.067,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 29,
+      "closest_ratio": 0.316,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.417,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 2,
+      "closest_ratio": 0.133,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.194,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 18,
+      "closest_ratio": 0.783,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 36,
+      "closest_ratio": 0.388,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 1,
+      "closest_ratio": 0.133,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.5,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 12,
+      "closest_ratio": 0.706,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 3,
+      "closest_ratio": 0.353,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.278,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.4,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 29,
+      "closest_ratio": 0.298,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.286,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.333,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.421,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.5,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.537,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 13,
+      "closest_ratio": 0.605,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.636,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 16,
+      "closest_ratio": 0.696,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 21,
+      "closest_ratio": 0.824,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 22,
+      "closest_ratio": 0.846,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 14,
+      "closest_ratio": 0.596,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 10,
+      "closest_ratio": 0.465,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 11,
+      "closest_ratio": 0.5,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 24,
+      "closest_ratio": 0.842,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 5,
+      "closest_ratio": 0.0,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 9,
+      "closest_ratio": 0.462,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.667,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 6,
+      "closest_ratio": 0.324,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 8,
+      "closest_ratio": 0.41,
+      "toxic": null,
+      "flagged": null
+    },
+    {
+      "characters": 15,
+      "closest_ratio": 0.652,
+      "toxic": null,
+      "flagged": null
+    }
+  ],
+  "limitations": "Invented script, one phone, one Instagram version; researcher-intended labels. Repeated identical turns are deduplicated by the app on purpose, so a missed repeat is expected behaviour, not necessarily a capture failure."
+}
